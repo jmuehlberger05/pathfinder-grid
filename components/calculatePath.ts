@@ -16,6 +16,7 @@ export const calculatePath = async (
   grid: GridData,
   start: CellCoordinates,
   end: CellCoordinates,
+  calculationDelay: number,
   updateView: (grid: GridData) => void
 ): Promise<{ gridData: GridData; path: Path; successful: boolean }> => {
   let newGrid = grid;
@@ -76,7 +77,7 @@ export const calculatePath = async (
     });
 
     updateView(newGrid);
-    await delay(100); // oder 50ms je nach Bedarf
+    await delay(calculationDelay); // oder 50ms je nach Bedarf
 
     console.log(
       `Iteration ${iteration + 1}: Active paths count: ${activePaths.size}`

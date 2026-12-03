@@ -2,6 +2,8 @@ import { DrawingMode } from "./types";
 
 interface PathfinderControlsProps {
   drawingMode: DrawingMode;
+  calculationDelay?: number;
+  setCalculationDelay: (delay: number) => void;
   setDrawingMode: (mode: DrawingMode) => void;
   resetGrid: () => void;
   resetCalculatedCells: () => void;
@@ -13,6 +15,8 @@ interface PathfinderControlsProps {
 function PathfinderControls({
   drawingMode,
   setDrawingMode,
+  calculationDelay,
+  setCalculationDelay,
   resetGrid,
   resetCalculatedCells,
   runAlgorithm,
@@ -20,8 +24,8 @@ function PathfinderControls({
   result,
 }: PathfinderControlsProps) {
   return (
-    <aside className="controls pt-2">
-      <h2 className="font-bold text-xl pb-4">Shitty Pathfinder Algorithm</h2>
+    <aside className="controls pt-2 w-80">
+      <h2 className="font-bold text-xl pb-4">Pathfinder Algorithm</h2>
       {/* Drawing Mode Selector */}
       <div className="grid grid-cols-3 pb-4 w-full">
         <button
@@ -49,6 +53,20 @@ function PathfinderControls({
         >
           End
         </button>
+      </div>
+      {/* Delay */}
+      <div className="flex items-center gap-2 pb-4">
+        <input
+          type="number"
+          name="calculationDelay"
+          id="calculationDelay"
+          placeholder="Calculation Delay (ms)"
+          min={0}
+          defaultValue={calculationDelay}
+          onChange={(e) => setCalculationDelay(Number(e.target.value))}
+          className="flex-1 clear px-4 py-1 bg-neutral-100 border border-neutral-300 rounded"
+        />
+        ms
       </div>
       {/* Actions */}
       <div className="flex flex-col gap-2">

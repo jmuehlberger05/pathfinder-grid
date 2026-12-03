@@ -140,6 +140,7 @@ function PathfinderGridV2({ rows, columns }: PathfinderGridV2Props) {
     path?: Path;
   } | null>(null);
   const [isRunning, setIsRunning] = useState(false);
+  const [calculationDelay, setCalculationDelay] = useState(50);
 
   // #region Drawing
 
@@ -300,6 +301,7 @@ function PathfinderGridV2({ rows, columns }: PathfinderGridV2Props) {
       grid,
       startCells[0],
       endCells[0],
+      calculationDelay,
       updateGrid
     ).then((result) => {
       setIsRunning(false);
@@ -376,6 +378,8 @@ function PathfinderGridV2({ rows, columns }: PathfinderGridV2Props) {
         resetCalculatedCells={resetCalculatedCells}
         runAlgorithm={runAlgorithm}
         isRunning={isRunning}
+        calculationDelay={calculationDelay}
+        setCalculationDelay={setCalculationDelay}
         result={
           result
             ? result.path
